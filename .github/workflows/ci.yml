@@ -1,0 +1,33 @@
+name: CI
+on:
+  push:
+    branches: [main, release/v0.1.0]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    name: Test and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test && npm run check && npm run build
+      - run: git diff --exit-code -- fixtures/
+      - run: cd dist && sha256sum -c SHA256SUMS.txt
+  codeql:
+    name: CodeQL JavaScript
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+      - uses: github/codeql-action/analyze@v3
