@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 — 2026-12-06
+
+- Added Animal Gait Check for total foot sliding, stance intervals, and transition timing using world-space foot traces and explicit contact labels. Compare planted and slipping synthetic quadruped steps in the demo.
+- Added Contact Examples: two hands meeting and a hand following a hinged door handle. Compare different arm proportions and see when an exact target is out of reach.
+- Both tools have separate downloads. No imported animal roster, Relationship Simulator, wardrobe, or cloth solver is included.
+
 ## 0.4.0 — 2026-12-06
 
 - Added Face Controls. The sample GLB has named blend shapes, separate rotating eyes, and its own preview clip. The browser demo adds expression presets and individual sliders.

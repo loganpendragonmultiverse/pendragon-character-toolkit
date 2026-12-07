@@ -13,6 +13,9 @@ I built this while trying to get my own 3D characters out of the studio and into
 - **Face Controls:** Keep a blink or a smile with the model, not just in the viewer. Try the controls and open the sample GLB in another glTF viewer.
 - **Modular Hair:** Start with a bald mesh and separate hair. Fit the style using three scalp anchors, then give the loose parts a little motion.
 
+- **Animal Gait Check:** Give it a trace of when each foot is down and where it is in world space. It shows how far the feet slide while planted, how long they stay down, and where the steps change.
+- **Contact Examples:** Watch two hands meet and an arm follow a moving door handle. Try both on different limb lengths and see where the target goes out of reach.
+
 ## Quick start
 
 [Try the tools on Logan Pendragon Forge](https://www.loganpendragonforge.com/open-source/pendragon-character-toolkit/) or download the next tool you actually need from [GitHub Releases](https://github.com/loganpendragonmultiverse/pendragon-character-toolkit/releases). For offline use, unzip the bundle, run `python3 -m http.server 8000 --bind 127.0.0.1` in that folder, and open `http://127.0.0.1:8000`.
@@ -23,10 +26,12 @@ I built this while trying to get my own 3D characters out of the studio and into
 - [Shared Motion manifest and examples](packages/shared-motion/README.md)
 - [Face Controls, sample GLB, and named targets](packages/face-controls/README.md)
 - [Modular Hair setup and sample styles](packages/modular-hair/README.md)
+- [Animal Gait Check trace format and examples](packages/animal-gait-check/README.md)
+- [Contact Examples and solver limits](packages/contact-examples/README.md)
 
 ## Limitations
 
-Rig Check shows the skeleton, not how the mesh bends. It won't tell you whether a knee sits in the right spot under the skin. Shape Sliders doesn't create the morphs or fit the clothes; it drives targets you've already made. Body Response doesn't choose which things collide or bake the effect into your file. The game has to supply the contact. Shared Motion doesn’t plant feet, align hands to a partner, or move a character around the world by itself. Face Controls doesn’t convert a painted eye into a working eye, and Modular Hair doesn’t pull fused hair off a model or solve hair collisions. Test those things on the character you are going to ship.
+Rig Check shows the skeleton, not how the mesh bends. It won't tell you whether a knee sits in the right spot under the skin. Shape Sliders doesn't create the morphs or fit the clothes; it drives targets you've already made. Body Response doesn't choose which things collide or bake the effect into your file. The game has to supply the contact. Shared Motion doesn’t plant feet, align hands to a partner, or move a character around the world by itself. Face Controls doesn’t convert a painted eye into a working eye, and Modular Hair doesn’t pull fused hair off a model or solve hair collisions. Animal Gait Check needs stance labels; it doesn’t infer them from a mesh. The contact examples show hand placement, not a general-purpose relationship or collision system. Test those things on the character you are going to ship.
 
 ## Privacy
 
