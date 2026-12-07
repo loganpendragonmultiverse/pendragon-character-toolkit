@@ -15,3 +15,7 @@ Start with a fresh copy of the full release ZIP outside the checkout. Run Intake
 ## 1.3 acceptance
 
 From clean copies of the full and Intake Check ZIPs, run `node packages/intake-check/rig-diagnostics-cli.mjs` for the clean example (exit 0) and add `--fixture regression --json` for the planted failures (exit 1). Verify cross-talk, a digit with no motion, and a reset failure are reported separately.
+
+## 1.6 acceptance
+
+Scrub and run each equipment example on both rigs, then force an unreachable grip. Compare both foot and hand readouts. Press and release the pad and confirm it briefly overshoots and returns to neutral. Repeat with the standalone archives.

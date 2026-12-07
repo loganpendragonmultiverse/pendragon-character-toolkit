@@ -13,7 +13,7 @@ packs = {
     "modular-hair": "examples/modular-hair.html examples/hair-demo.mjs examples/head-render.mjs packages/shared-motion/motion.mjs packages/face-controls/head.mjs packages/face-controls/ASSET-LICENSE.md packages/modular-hair/README.md packages/modular-hair/ASSET-LICENSE.md packages/modular-hair/hair.mjs packages/modular-hair/styles.mjs packages/modular-hair/sample-hairstyles.json".split(),
     "shared-motion": "examples/shared-motion.html examples/motion-demo.mjs packages/shared-motion/README.md packages/shared-motion/motion.mjs packages/shared-motion/samples.mjs packages/shared-motion/sample-library.json packages/shared-motion/ASSET-LICENSE.md".split(),
     "shape-sliders": "examples/shape-sliders.html examples/slider-demo.mjs packages/shape-sliders/README.md packages/shape-sliders/sliders.mjs packages/shape-sliders/profile.mjs".split(),
-    "body-response": "examples/body-response.html examples/response-demo.mjs packages/body-response/README.md packages/body-response/response.mjs".split(),
+    "body-response": "examples/body-response.html examples/response-demo.mjs packages/body-response/README.md packages/body-response/response.mjs packages/body-response/PRESSURE-PAD.md packages/body-response/pressure-spring.mjs examples/pressure-pad.html examples/pressure-pad.mjs".split(),
 }
 for module, demo in [('animal-gait-check','animal-gait-demo.mjs'),('contact-examples','contact-examples-demo.mjs')]:
     directory = root / 'packages' / module
@@ -57,10 +57,10 @@ def archive(name, files, single=None):
 
 names = []
 for slug, files in packs.items():
-    name = f"pendragon-{slug}-1.3.0.zip"
+    name = f"pendragon-{slug}-1.6.0.zip"
     archive(name, ["LICENSE", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md", *common, *files], slug)
     names.append(name)
-name = "pendragon-character-toolkit-1.3.0.zip"
+name = "pendragon-character-toolkit-1.6.0.zip"
 archive(name, base + common + [f for files in packs.values() for f in files])
 names.append(name)
 (out / "SHA256SUMS.txt").write_text("".join(hashlib.sha256((out / n).read_bytes()).hexdigest() + "  " + n + "\n" for n in names))
