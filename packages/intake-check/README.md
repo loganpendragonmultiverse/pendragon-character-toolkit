@@ -20,3 +20,7 @@ A gait trace is a JSON array of consecutive samples (seconds, world-space points
   {"time":0.1,"feet":{"left":{"position":[0,0,0],"stance":true}}}
 ]
 ```
+
+## Check movement, not just structure
+
+Use the separate [Rig Diagnostics command](RIG-DIAGNOSTICS.md) to test captured digit motion, neighboring movement and reset. GLB inspection does not run that motion check automatically.

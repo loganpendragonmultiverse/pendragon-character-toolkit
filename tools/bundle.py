@@ -57,10 +57,10 @@ def archive(name, files, single=None):
 
 names = []
 for slug, files in packs.items():
-    name = f"pendragon-{slug}-1.0.0.zip"
+    name = f"pendragon-{slug}-1.3.0.zip"
     archive(name, ["LICENSE", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md", *common, *files], slug)
     names.append(name)
-name = "pendragon-character-toolkit-1.0.0.zip"
+name = "pendragon-character-toolkit-1.3.0.zip"
 archive(name, base + common + [f for files in packs.values() for f in files])
 names.append(name)
 (out / "SHA256SUMS.txt").write_text("".join(hashlib.sha256((out / n).read_bytes()).hexdigest() + "  " + n + "\n" for n in names))

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 - Rig Diagnostics
+
+- Added Rig Diagnostics to Intake Check for posed landmark traces. It checks expected motion, unwanted movement in neighboring digits, and return to neutral. Includes a clean sample and a sample with three planted failures.
+- Added capture guidance for both hands, isolated thumbs and fingers, paired and grouped finger motion, and toes on rigs that support them. This is a movement check, not a mesh-tear or visual certification tool.
+
 ## 1.0.0 — 2026-12-06
 
 - Added one Starter Scene that brings together an original GLB rig check, shared walk playback, real blinking geometry, a hair swap, and a hand following a moving handle on two body sizes.

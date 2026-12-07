@@ -1,5 +1,9 @@
 # Pendragon Character Toolkit
 
+## New in 1.3: Rig Diagnostics
+
+A skeleton can look fine until you move an index finger and the one next to it moves too. This diagnostic checks that on captured poses. Try the clean and deliberately broken examples or supply a landmark trace from your own runtime. [Open the Rig Diagnostics guide](packages/intake-check/RIG-DIAGNOSTICS.md).
+
 I built this while trying to get my own 3D characters out of the studio and into games. A model can look fine standing still and then start bending in the wrong place or doing something completely different when you move two sliders at once. These are some of the smaller tools I use to catch that kind of thing. You don't need my Character Studio to try them.
 
 ## Start here: 1.0
