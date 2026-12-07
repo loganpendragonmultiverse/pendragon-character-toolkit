@@ -8,6 +8,8 @@ I built this while trying to get my own 3D characters out of the studio and into
 - **Shape Sliders:** Keep the names and limits in a profile, and tell your renderer what each slider should move. Combine sliders without one overwriting the other.
 - **Body Response:** Feed in a contact point, direction, and strength. The surface gives under pressure and recovers afterward. Each actor keeps its own contact state.
 
+- **Shared Motion:** Put a move in the library once, then play it on another rig with matching roles. I included a walk, run and wave, plus a demo with two different skeletons.
+
 ## Quick start
 
 [Try the tools on Logan Pendragon Forge](https://www.loganpendragonforge.com/open-source/pendragon-character-toolkit/) or download the next tool you actually need from [GitHub Releases](https://github.com/loganpendragonmultiverse/pendragon-character-toolkit/releases). For offline use, unzip the bundle, run `python3 -m http.server 8000 --bind 127.0.0.1` in that folder, and open `http://127.0.0.1:8000`.
@@ -15,10 +17,11 @@ I built this while trying to get my own 3D characters out of the studio and into
 - [Rig Check intake checklist](docs/INTAKE.md) and [rig naming guide](docs/RIG-SPEC.md)
 - [Shape Sliders examples and wiring](packages/shape-sliders/README.md)
 - [Body Response examples and wiring](packages/body-response/README.md)
+- [Shared Motion manifest and examples](packages/shared-motion/README.md)
 
 ## Limitations
 
-Rig Check shows the skeleton, not how the mesh bends. It won't tell you whether a knee sits in the right spot under the skin. Shape Sliders doesn't create the morphs or fit the clothes; it drives targets you've already made. Body Response doesn't choose which things collide or bake the effect into your file. The game has to supply the contact, and you still have to test the results on the model you plan to ship.
+Rig Check shows the skeleton, not how the mesh bends. It won't tell you whether a knee sits in the right spot under the skin. Shape Sliders doesn't create the morphs or fit the clothes; it drives targets you've already made. Body Response doesn't choose which things collide or bake the effect into your file. The game has to supply the contact. Shared Motion doesn’t plant feet, align hands to a partner, or move a character around the world by itself. Test those things on the character you are going to ship.
 
 ## Privacy
 

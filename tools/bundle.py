@@ -9,6 +9,7 @@ out.mkdir(exist_ok=True)
 base = "index.html style.css app.mjs rig.mjs preview.mjs README.md CHANGELOG.md LICENSE THIRD_PARTY_NOTICES.md docs/INTAKE.md docs/RIG-SPEC.md fixtures/ASSET-LICENSE.md fixtures/mannequin.glb fixtures/bad-weights.glb fixtures/detached-thumb.glb fixtures/low-knee.glb".split()
 common = "examples/style.css examples/surface.mjs packages/shape-sliders/demo-asset-license.md".split()
 packs = {
+    "shared-motion": "examples/shared-motion.html examples/motion-demo.mjs packages/shared-motion/README.md packages/shared-motion/motion.mjs packages/shared-motion/samples.mjs packages/shared-motion/sample-library.json packages/shared-motion/ASSET-LICENSE.md".split(),
     "shape-sliders": "examples/shape-sliders.html examples/slider-demo.mjs packages/shape-sliders/README.md packages/shape-sliders/sliders.mjs packages/shape-sliders/profile.mjs".split(),
     "body-response": "examples/body-response.html examples/response-demo.mjs packages/body-response/README.md packages/body-response/response.mjs".split(),
 }
@@ -28,10 +29,10 @@ def archive(name, files, single=None):
 
 names = []
 for slug, files in packs.items():
-    name = f"pendragon-{slug}-0.2.0.zip"
+    name = f"pendragon-{slug}-0.3.0.zip"
     archive(name, ["LICENSE", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md", *common, *files], slug)
     names.append(name)
-name = "pendragon-character-toolkit-0.2.0.zip"
+name = "pendragon-character-toolkit-0.3.0.zip"
 archive(name, base + common + [f for files in packs.values() for f in files])
 names.append(name)
 (out / "SHA256SUMS.txt").write_text("".join(hashlib.sha256((out / n).read_bytes()).hexdigest() + "  " + n + "\n" for n in names))
