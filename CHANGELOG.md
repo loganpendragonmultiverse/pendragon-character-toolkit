@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 — 2026-12-06
+
+- Added Shared Motion. Map a clip by joint role instead of the bone name. The player keeps the target’s proportions and reports missing animated roles.
+- Added original walk-in-place, run-in-place and wave clips, a JSON manifest, and a demo you can play, pause or scrub on two different rigs.
+- Added tests for bone-axis changes, loop timing, missing roles, player isolation and one-shot playback.
+
 ## 0.2.0 — 2026-12-06
 
 - Added Shape Sliders. A profile now keeps the label, neutral, and range for each control. Bind it to named morphs or to your own bone and runtime adapters. Controls can share a target without overwriting each other.
