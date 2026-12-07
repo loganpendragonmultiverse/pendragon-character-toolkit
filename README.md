@@ -10,6 +10,9 @@ I built this while trying to get my own 3D characters out of the studio and into
 
 - **Shared Motion:** Put a move in the library once, then play it on another rig with matching roles. I included a walk, run and wave, plus a demo with two different skeletons.
 
+- **Face Controls:** Keep a blink or a smile with the model, not just in the viewer. Try the controls and open the sample GLB in another glTF viewer.
+- **Modular Hair:** Start with a bald mesh and separate hair. Fit the style using three scalp anchors, then give the loose parts a little motion.
+
 ## Quick start
 
 [Try the tools on Logan Pendragon Forge](https://www.loganpendragonforge.com/open-source/pendragon-character-toolkit/) or download the next tool you actually need from [GitHub Releases](https://github.com/loganpendragonmultiverse/pendragon-character-toolkit/releases). For offline use, unzip the bundle, run `python3 -m http.server 8000 --bind 127.0.0.1` in that folder, and open `http://127.0.0.1:8000`.
@@ -18,10 +21,12 @@ I built this while trying to get my own 3D characters out of the studio and into
 - [Shape Sliders examples and wiring](packages/shape-sliders/README.md)
 - [Body Response examples and wiring](packages/body-response/README.md)
 - [Shared Motion manifest and examples](packages/shared-motion/README.md)
+- [Face Controls, sample GLB, and named targets](packages/face-controls/README.md)
+- [Modular Hair setup and sample styles](packages/modular-hair/README.md)
 
 ## Limitations
 
-Rig Check shows the skeleton, not how the mesh bends. It won't tell you whether a knee sits in the right spot under the skin. Shape Sliders doesn't create the morphs or fit the clothes; it drives targets you've already made. Body Response doesn't choose which things collide or bake the effect into your file. The game has to supply the contact. Shared Motion doesn’t plant feet, align hands to a partner, or move a character around the world by itself. Test those things on the character you are going to ship.
+Rig Check shows the skeleton, not how the mesh bends. It won't tell you whether a knee sits in the right spot under the skin. Shape Sliders doesn't create the morphs or fit the clothes; it drives targets you've already made. Body Response doesn't choose which things collide or bake the effect into your file. The game has to supply the contact. Shared Motion doesn’t plant feet, align hands to a partner, or move a character around the world by itself. Face Controls doesn’t convert a painted eye into a working eye, and Modular Hair doesn’t pull fused hair off a model or solve hair collisions. Test those things on the character you are going to ship.
 
 ## Privacy
 

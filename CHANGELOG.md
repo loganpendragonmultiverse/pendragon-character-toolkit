@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — 2026-12-06
+
+- Added Face Controls. The sample GLB has named blend shapes, separate rotating eyes, and its own preview clip. The browser demo adds expression presets and individual sliders.
+- Added Modular Hair. Two original styles fit to three scalp anchors on two different head shapes. The loose parts lag with motion and each head resets separately.
+- Added separate downloads and demos for both tools, and tests for named geometry targets, missing bindings, scalp fit, root hold, and per-actor reset.
+
 ## 0.3.0 — 2026-12-06
 
 - Added Shared Motion. Map a clip by joint role instead of the bone name. The player keeps the target’s proportions and reports missing animated roles.

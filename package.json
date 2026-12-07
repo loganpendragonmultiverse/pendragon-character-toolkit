@@ -1,12 +1,12 @@
 {
   "name": "pendragon-character-toolkit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "test": "node fixtures/generate.mjs && node packages/shared-motion/export-samples.mjs && node --test",
-    "check": "node --check rig.mjs && node --check preview.mjs && node --check app.mjs && node --check packages/shape-sliders/sliders.mjs && node --check packages/body-response/response.mjs && node --check examples/slider-demo.mjs && node --check examples/response-demo.mjs && node --check examples/surface.mjs && node --check packages/shared-motion/motion.mjs && node --check examples/motion-demo.mjs",
+    "test": "node fixtures/generate.mjs && node packages/shared-motion/export-samples.mjs && node packages/face-controls/export-face.mjs && node packages/modular-hair/export-styles.mjs && node --test",
+    "check": "node --check rig.mjs && node --check preview.mjs && node --check app.mjs && node --check packages/shape-sliders/sliders.mjs && node --check packages/body-response/response.mjs && node --check examples/slider-demo.mjs && node --check examples/response-demo.mjs && node --check examples/surface.mjs && node --check packages/shared-motion/motion.mjs && node --check examples/motion-demo.mjs && node --check packages/face-controls/controls.mjs && node --check packages/modular-hair/hair.mjs && node --check examples/face-demo.mjs && node --check examples/hair-demo.mjs",
     "build": "python3 tools/bundle.py"
   }
 }
