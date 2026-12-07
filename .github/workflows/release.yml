@@ -16,5 +16,5 @@ jobs:
       - run: cd dist && sha256sum -c SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: pendragon-rig-check-v0.1.0
+          name: pendragon-toolkit-${{ github.ref_name }}
           path: dist/

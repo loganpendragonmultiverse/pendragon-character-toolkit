@@ -1,16 +1,37 @@
-"""Build the dependency-free release ZIP."""
+"""Build reproducible portable ZIPs without pulling runtime dependencies."""
 import hashlib
 import pathlib
 import zipfile
 
 root = pathlib.Path(__file__).resolve().parents[1]
-path = root / "dist"
-path.mkdir(exist_ok=True)
-name = "pendragon-rig-check-0.1.0.zip"
-files = "index.html style.css app.mjs rig.mjs preview.mjs README.md CHANGELOG.md LICENSE THIRD_PARTY_NOTICES.md docs/INTAKE.md docs/RIG-SPEC.md fixtures/ASSET-LICENSE.md fixtures/mannequin.glb fixtures/bad-weights.glb fixtures/detached-thumb.glb fixtures/low-knee.glb".split()
-with zipfile.ZipFile(path / name, "w") as z:
-    for rel in files:
-        info = zipfile.ZipInfo(rel, (2026, 12, 6, 0, 0, 0))
-        info.external_attr = 0o100644 << 16
-        z.writestr(info, (root / rel).read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
-(path / "SHA256SUMS.txt").write_text(hashlib.sha256((path / name).read_bytes()).hexdigest() + "  " + name + "\n")
+out = root / "dist"
+out.mkdir(exist_ok=True)
+base = "index.html style.css app.mjs rig.mjs preview.mjs README.md CHANGELOG.md LICENSE THIRD_PARTY_NOTICES.md docs/INTAKE.md docs/RIG-SPEC.md fixtures/ASSET-LICENSE.md fixtures/mannequin.glb fixtures/bad-weights.glb fixtures/detached-thumb.glb fixtures/low-knee.glb".split()
+common = "examples/style.css examples/surface.mjs packages/shape-sliders/demo-asset-license.md".split()
+packs = {
+    "shape-sliders": "examples/shape-sliders.html examples/slider-demo.mjs packages/shape-sliders/README.md packages/shape-sliders/sliders.mjs packages/shape-sliders/profile.mjs".split(),
+    "body-response": "examples/body-response.html examples/response-demo.mjs packages/body-response/README.md packages/body-response/response.mjs".split(),
+}
+def archive(name, files, single=None):
+    with zipfile.ZipFile(out / name, "w") as z:
+        for rel in files:
+            data = (root / rel).read_bytes()
+            if single and rel == f"examples/{single}.html":
+                import re
+                data = re.sub(rb"<nav>.*?</nav>", b"", data, count=1, flags=re.S)
+            info = zipfile.ZipInfo(rel, (2026, 12, 6, 0, 0, 0))
+            info.external_attr = 0o100644 << 16
+            z.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED)
+        if single:
+            index = zipfile.ZipInfo("index.html", (2026, 12, 6, 0, 0, 0))
+            z.writestr(index, f'<!doctype html><html lang="en"><meta charset="UTF-8"><title>{single}</title><a href="examples/{single}.html">Open the demo</a></html>')
+
+names = []
+for slug, files in packs.items():
+    name = f"pendragon-{slug}-0.2.0.zip"
+    archive(name, ["LICENSE", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md", *common, *files], slug)
+    names.append(name)
+name = "pendragon-character-toolkit-0.2.0.zip"
+archive(name, base + common + [f for files in packs.values() for f in files])
+names.append(name)
+(out / "SHA256SUMS.txt").write_text("".join(hashlib.sha256((out / n).read_bytes()).hexdigest() + "  " + n + "\n" for n in names))

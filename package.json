@@ -1,12 +1,12 @@
 {
   "name": "pendragon-character-toolkit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "license": "MIT",
   "scripts": {
     "test": "node fixtures/generate.mjs && node --test",
-    "check": "node --check rig.mjs && node --check preview.mjs && node --check app.mjs",
+    "check": "node --check rig.mjs && node --check preview.mjs && node --check app.mjs && node --check packages/shape-sliders/sliders.mjs && node --check packages/body-response/response.mjs && node --check examples/slider-demo.mjs && node --check examples/response-demo.mjs && node --check examples/surface.mjs",
     "build": "python3 tools/bundle.py"
   }
 }

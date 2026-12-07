@@ -1,5 +1,5 @@
 # Development
 
-Maintain the parser and the browser entry as small dependency-free ES modules. Add synthetic counterexamples before changing a check. Avoid broadening claims unless the feature is demonstrated by a test independent of a production asset. Do not copy private Character Studio code, scenes, registries, or models into this repository.
+Keep the modules small enough to reuse on their own. Put renderer-specific work in adapters, use synthetic fixtures to show how a feature behaves, and document what the tool doesn't handle. Don't copy the private Studio, its production assets, or server setup into this repo.
 
-Use a PR and passing checks for changes. Release from the exact merged commit and verify the ZIP plus checksum and Forge catalog after each publication.
+Before changing a slider, test its neutral and both ends together with other controls. For a contact change, test it on two actors so a reset can't leak between them. Use a PR with the project checks passing. Update the changelog before tagging and compare the GitHub ZIPs with the Forge demo files after publishing.
