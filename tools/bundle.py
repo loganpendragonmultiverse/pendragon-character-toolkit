@@ -39,7 +39,10 @@ if docs_intake.is_file(): packs['intake-check'].append('docs/INTAKE-CHECK.md')
 def archive(name, files, single=None):
     with zipfile.ZipFile(out / name, "w") as z:
         for rel in dict.fromkeys(files):
-            data = (root / rel).read_bytes()
+            source_path = rel
+            if rel == 'docs/FIRST-RUN.md' and single in ('starter-scene', 'intake-check'):
+                source_path = 'docs/STARTER-FIRST-RUN.md' if single == 'starter-scene' else 'docs/INTAKE-FIRST-RUN.md'
+            data = (root / source_path).read_bytes()
             if single and rel == f"examples/{single}.html":
                 import re
                 data = re.sub(rb"<nav>.*?</nav>", b"", data, count=1, flags=re.S)

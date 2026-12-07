@@ -4,7 +4,7 @@
 
 - Added one Starter Scene that brings together an original GLB rig check, shared walk playback, real blinking geometry, a hair swap, and a hand following a moving handle on two body sizes.
 - Added one Intake Check command with readable and JSON reports. Run the known-good samples, plant a known defect to test the report, or check a local GLB or gait trace.
-- Added fresh-install instructions and explicit compatibility limits. The previous standalone demos and downloads are still included. Nothing from the private Studio, animal roster, Relationship Simulator, wardrobe, or cloth was added.
+- Added fresh-install instructions for the full bundle and both standalone downloads, plus explicit compatibility limits. The previous standalone demos and downloads are still included. Nothing from the private Studio, animal roster, Relationship Simulator, wardrobe, or cloth was added.
 
 ## 0.7.0 — 2026-12-06
 
