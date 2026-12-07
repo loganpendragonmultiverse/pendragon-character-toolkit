@@ -25,3 +25,7 @@ responder.apply({output});
 ```
 
 Keep the point, normal and the sampled vertices in the same model-local coordinate space. Pass current undeformed positions if you already have a pose-space surface, and obtain the region center and normal from that pose rather than assuming a bind-pose vector will track it. Keep input and output buffers separate so dents don't pile up over time. Create one responder per actor: each owns its own contacts and recovery. This is vertex displacement for a game effect. It is not a collision detector, skinning system, clothing solver, or GLB exporter.
+
+## Pressure pad
+
+[Try the pressure pad](../../examples/pressure-pad.html) for the separate spring response: it can overshoot neutral on release, then settle. [Read how it works](PRESSURE-PAD.md). The existing Body Response API is unchanged.

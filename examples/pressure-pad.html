@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Body Response: pressure pad recovery</title>
+<main>
+<h1>Pressure pad recovery</h1>
+<p>Press and release the pad. The signed readout shows when the surface briefly goes past neutral.</p>
+<svg viewBox="0 0 320 130" width="320" height="130" style="width:100%;max-width:400px;height:auto" role="img" aria-label="Cross section of a neutral pressure pad and flexible surface">
+<rect x="126" y="20" width="68" height="16" rx="5" fill="#50628a" id="pad"></rect>
+<path d="M20 75 H300" fill="none" stroke="#9ba4ae" stroke-dasharray="4 4"></path>
+<path id="surface" d="M20 75 H300" fill="none" stroke="#187b73" stroke-width="5"></path>
+</svg>
+<p><button id="press" type="button" aria-pressed="false">Press pad</button> <button id="reset" type="button">Reset</button>
+<label>Recovery <select id="wobble"><option value=".85">Soft rebound</option><option value="0">Less rebound</option></select></label></p>
+<p>Signed displacement: <span id="amount">0.0 mm</span></p>
+</main><script type="module" src="./pressure-pad.mjs"></script></html>

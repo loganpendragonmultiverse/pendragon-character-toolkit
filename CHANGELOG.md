@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.0 - Equipment Contact and Pressure Pad
+
+- Added rowing, alternating climbing targets and tethered sled push to Contact Examples. Both sample rigs show hand and foot target error while they move. These are small examples, not gameplay controllers or physics simulations.
+- Added a separate neutral pressure-pad example that springs back past neutral before settling; the original Body Response module keeps its existing behavior.
+
 ## 1.3.0 - Rig Diagnostics
 
 - Added Rig Diagnostics to Intake Check for posed landmark traces. It checks expected motion, unwanted movement in neighboring digits, and return to neutral. Includes a clean sample and a sample with three planted failures.

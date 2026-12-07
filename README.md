@@ -1,5 +1,9 @@
 # Pendragon Character Toolkit
 
+## New in 1.6: Equipment Contact and Pressure Pad
+
+I kept the neutral parts of my stress-test room. See a moving rower seat and handle, alternating climbing targets, and a short tethered sled push on two rigs. The separate pressure pad shows spring rebound and settling without changing the existing Body Response API. [Equipment contact examples](examples/contact-examples.html) · [Pressure pad](examples/pressure-pad.html).
+
 ## New in 1.3: Rig Diagnostics
 
 A skeleton can look fine until you move an index finger and the one next to it moves too. This diagnostic checks that on captured poses. Try the clean and deliberately broken examples or supply a landmark trace from your own runtime. [Open the Rig Diagnostics guide](packages/intake-check/RIG-DIAGNOSTICS.md).
