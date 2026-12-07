@@ -7,3 +7,7 @@
 For v0.4, compare the face GLB in an independent glTF importer and verify that eyelids are actual vertex targets and eye nodes rotate. Swap hairstyles, check them from multiple angles, and reset one actor independently. These are synthetic fixtures, not a substitute for testing your own scalp, straps and outfit in motion.
 
 For v0.7, compare clean and slipping gait traces, per-foot stance time, and timestamped transitions. In the contact demo verify reachable and unreachable targets across both arm proportions, including a moving hinge trace.
+
+## 1.0 acceptance
+
+Start with a fresh copy of the full release ZIP outside the checkout. Run Intake Check on the shipped fixtures, run a planted failure, open Starter Scene from the unpacked folder, and verify both rigs through motion, blink, style swap and a tracked moving handle. Check the smaller standalone ZIPs separately. The browser demo must not make outside network requests after extraction.

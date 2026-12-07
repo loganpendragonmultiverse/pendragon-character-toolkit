@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An offline character toolkit walkthrough with a shared walk, geometric blink, interchangeable hair and moving door contact.">
+<title>Starter Scene · Pendragon Character Toolkit</title>
+<link rel="stylesheet" href="style.css">
+<style>
+ .scene {background:#121d25;aspect-ratio:900/460}
+ .timeline input[type=range]{display:block;width:100%}
+ .controls {display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;margin:.55rem 0}
+ .controls label {margin:0;display:inline-flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+ .readout {font-variant-numeric:tabular-nums}
+ #fixture {margin-block:.5rem} article.scene-panel {min-width:0}
+</style>
+<main>
+<h1>Starter Scene</h1>
+<p>Juniper and Rowan share one walk. They approach their doors, blink, and follow the moving handles. Try changing either hairstyle without interrupting the scene.</p>
+<article class="scene-panel">
+ <canvas id="scene" class="scene" width="900" height="460" aria-label="Side-by-side mannequin rigs, geometric faces, hairstyles and doors linked to a single timeline"></canvas>
+ <div class="controls"><button id="play" type="button">Play</button><button id="reset" type="button">Reset</button><button id="blink" type="button" aria-pressed="false">Hold blink</button></div>
+ <label class="timeline" for="timeline">Timeline <output id="time" for="timeline">0.00 s</output>
+  <input id="timeline" type="range" min="0" max="3.75" step=".01" value="0">
+ </label>
+ <div class="controls">
+  <label>Juniper’s hair <select id="hair-compact" aria-label="Juniper’s hair"></select></label>
+  <label>Rowan’s hair <select id="hair-tall" aria-label="Rowan’s hair"></select></label>
+ </div>
+ <p id="diagnostics" class="readout">Loading the two rigs…</p>
+</article>
+<h2>Bundled GLB check</h2>
+<p id="fixture" role="status" data-state="loading">Checking the included mannequin.glb…</p>
+<p>The scene starts only after the actual bundled GLB passes Rig Check and supplies the required walk and contact roles. The two actors shown here are original procedural test rigs, not the GLB’s skinned mesh. This demo has no foot locking, cloth simulation, or collision detection. It uses no external traffic and runs from a local static server.</p>
+<noscript><p>JavaScript is required to run the scene.</p></noscript>
+</main>
+<script type="module" src="starter-demo.mjs"></script>
+</html>

@@ -2,6 +2,12 @@
 
 I built this while trying to get my own 3D characters out of the studio and into games. A model can look fine standing still and then start bending in the wrong place or doing something completely different when you move two sliders at once. These are some of the smaller tools I use to catch that kind of thing. You don't need my Character Studio to try them.
 
+## Start here: 1.0
+
+If you’re new to the toolkit, start with the [Starter Scene](examples/starter-scene.html). It takes the pieces from the individual examples and puts them in one place so you can watch the same controls work on two sets of proportions. If you’re checking a model or trace for a project, use the [Intake Check](packages/intake-check/README.md) to get one report you can read or save as JSON.
+
+[Clean-install steps and compatibility](docs/FIRST-RUN.md)
+
 ## What it does
 
 - **Rig Check:** Drop in a GLB to check joint links, skin weights, and mapped bones. Move those joints in a front, side, or back view and export a report.
