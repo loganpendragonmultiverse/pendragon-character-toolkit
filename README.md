@@ -1,26 +1,29 @@
 # Pendragon Character Toolkit
 
-The first module, **Rig Check 0.1.0**, runs local checks on a binary glTF character before you start animating it. It flags hierarchy and joint-index errors, invalid and non-normalized skin weights, and missing or ambiguous humanoid joint names. Use the front, side, and back skeleton preview to move mapped joints individually and reset to neutral. The original model is never modified.
-
-## Quick start
-
-Download and unzip the Rig Check bundle, then run `python3 -m http.server 8000 --bind 127.0.0.1` from the folder and open `http://127.0.0.1:8000`. No install, dependency download, account, or network access is needed after extraction. Try **Clean mannequin**, **Broken weights**, **Detached thumbs**, then **Low knee**. You can also open a local GLB up to 32 MiB and download the JSON report.
+I built this while trying to get my own 3D characters out of the studio and into games. A model can look fine standing still and then start bending in the wrong place or doing something completely different when you move two sliders at once. These are some of the smaller tools I use to catch that kind of thing. You don't need my Character Studio to try them.
 
 ## What it does
 
-- Checks skinned primitives, joint and inverse-bind references, and weight sums.
-- Maps common humanoid names, including many Mixamo-style names, and reports optional unmapped parts separately.
-- Shows rest-pose joint pivots and simple local-axis probes: knees, hands/wrists, individual fingers and thumbs, head and neck where mapped.
-- Includes four synthetic model fixtures and the [character intake checklist](docs/INTAKE.md).
+- **Rig Check:** Drop in a GLB to check joint links, skin weights, and mapped bones. Move those joints in a front, side, or back view and export a report.
+- **Shape Sliders:** Keep the names and limits in a profile, and tell your renderer what each slider should move. Combine sliders without one overwriting the other.
+- **Body Response:** Feed in a contact point, direction, and strength. The surface gives under pressure and recovers afterward. Each actor keeps its own contact state.
+
+## Quick start
+
+[Try the tools on Logan Pendragon Forge](https://www.loganpendragonforge.com/open-source/pendragon-character-toolkit/) or download the next tool you actually need from [GitHub Releases](https://github.com/loganpendragonmultiverse/pendragon-character-toolkit/releases). For offline use, unzip the bundle, run `python3 -m http.server 8000 --bind 127.0.0.1` in that folder, and open `http://127.0.0.1:8000`.
+
+- [Rig Check intake checklist](docs/INTAKE.md) and [rig naming guide](docs/RIG-SPEC.md)
+- [Shape Sliders examples and wiring](packages/shape-sliders/README.md)
+- [Body Response examples and wiring](packages/body-response/README.md)
 
 ## Limitations
 
-The canvas shows bones, not the deformed surface. It cannot infer where a knee should be inside an uploaded mesh, assess pose quality, or certify a rig for production. Use the low-knee side-by-side fixture exercise and verify skin behavior in Blender or your engine. The preview uses generic local axes, so an unconventional bone roll can make a probe look different from a production bend. This is not a full glTF validator. Sparse, compressed and external weight data are out of scope; unchecked primitives are reported. This release does not include a slider, contact, facial, hairstyle, or retargeting runtime.
+Rig Check shows the skeleton, not how the mesh bends. It won't tell you whether a knee sits in the right spot under the skin. Shape Sliders doesn't create the morphs or fit the clothes; it drives targets you've already made. Body Response doesn't choose which things collide or bake the effect into your file. The game has to supply the contact, and you still have to test the results on the model you plan to ship.
 
 ## Privacy
 
-GLBs you choose stay in the browser. The tool uses no telemetry and never follows URLs from an uploaded model. Model checks report metadata, not vertex data; review your report before sharing. The demo downloads only built-in example GLBs when selected.
+Files you open in Rig Check stay on your device. None of the demos uses telemetry or loads anything from an uploaded model. The examples use a synthetic mannequin and surfaces, not models from my studio.
 
 ## Development
 
-Run `npm test` (Node 22) for the fixture and joint-isolation checks. See [DEVELOPMENT](DEVELOPMENT.md), [TESTING](TESTING.md) and [CHANGELOG](CHANGELOG.md). Code is MIT; the synthetic example models are CC0. No production Studio assets are included.
+Run `npm test` with Node 22. See [DEVELOPMENT](DEVELOPMENT.md), [TESTING](TESTING.md) and the [changelog](CHANGELOG.md). The code is MIT and the synthetic model fixtures are CC0.
