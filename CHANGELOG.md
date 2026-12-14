@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · December 14, 2026
+
+- Measure contact drift across five frame rates.
+
 ## 1.6.0 - Equipment Contact and Pressure Pad
 
 - Added rowing, alternating climbing targets and tethered sled push to Contact Examples. Both sample rigs show hand and foot target error while they move. These are small examples, not gameplay controllers or physics simulations.

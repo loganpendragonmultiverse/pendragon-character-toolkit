@@ -19,3 +19,7 @@ From clean copies of the full and Intake Check ZIPs, run `node packages/intake-c
 ## 1.6 acceptance
 
 Scrub and run each equipment example on both rigs, then force an unreachable grip. Compare both foot and hand readouts. Press and release the pad and confirm it briefly overshoots and returns to neutral. Repeat with the standalone archives.
+
+## Measure contact drift across five frame rates
+
+Run node --test tests/frame-drift.test.mjs to compare both rigs on all three stations at 24, 30, 60, 90 and 120 Hz. Each half second is checked against an absolute-time sample.
