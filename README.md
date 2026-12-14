@@ -1,12 +1,34 @@
 # Pendragon Character Toolkit
 
+## New in 1.6: Equipment Contact and Pressure Pad
+
+I kept the neutral parts of my stress-test room. See a moving rower seat and handle, alternating climbing targets, and a short tethered sled push on two rigs. The separate pressure pad shows spring rebound and settling without changing the existing Body Response API. [Equipment contact examples](examples/contact-examples.html) · [Pressure pad](examples/pressure-pad.html).
+
+## New in 1.3: Rig Diagnostics
+
+A skeleton can look fine until you move an index finger and the one next to it moves too. This diagnostic checks that on captured poses. Try the clean and deliberately broken examples or supply a landmark trace from your own runtime. [Open the Rig Diagnostics guide](packages/intake-check/RIG-DIAGNOSTICS.md).
+
 I built this while trying to get my own 3D characters out of the studio and into games. A model can look fine standing still and then start bending in the wrong place or doing something completely different when you move two sliders at once. These are some of the smaller tools I use to catch that kind of thing. You don't need my Character Studio to try them.
+
+## Start here: 1.0
+
+If you’re new to the toolkit, start with the [Starter Scene](examples/starter-scene.html). It takes the pieces from the individual examples and puts them in one place so you can watch the same controls work on two sets of proportions. If you’re checking a model or trace for a project, use the [Intake Check](packages/intake-check/README.md) to get one report you can read or save as JSON.
+
+[Clean-install steps and compatibility](docs/FIRST-RUN.md)
 
 ## What it does
 
 - **Rig Check:** Drop in a GLB to check joint links, skin weights, and mapped bones. Move those joints in a front, side, or back view and export a report.
 - **Shape Sliders:** Keep the names and limits in a profile, and tell your renderer what each slider should move. Combine sliders without one overwriting the other.
 - **Body Response:** Feed in a contact point, direction, and strength. The surface gives under pressure and recovers afterward. Each actor keeps its own contact state.
+
+- **Shared Motion:** Put a move in the library once, then play it on another rig with matching roles. I included a walk, run and wave, plus a demo with two different skeletons.
+
+- **Face Controls:** Keep a blink or a smile with the model, not just in the viewer. Try the controls and open the sample GLB in another glTF viewer.
+- **Modular Hair:** Start with a bald mesh and separate hair. Fit the style using three scalp anchors, then give the loose parts a little motion.
+
+- **Animal Gait Check:** Give it a trace of when each foot is down and where it is in world space. It shows how far the feet slide while planted, how long they stay down, and where the steps change.
+- **Contact Examples:** Watch two hands meet and an arm follow a moving door handle. Try both on different limb lengths and see where the target goes out of reach.
 
 ## Quick start
 
@@ -15,10 +37,15 @@ I built this while trying to get my own 3D characters out of the studio and into
 - [Rig Check intake checklist](docs/INTAKE.md) and [rig naming guide](docs/RIG-SPEC.md)
 - [Shape Sliders examples and wiring](packages/shape-sliders/README.md)
 - [Body Response examples and wiring](packages/body-response/README.md)
+- [Shared Motion manifest and examples](packages/shared-motion/README.md)
+- [Face Controls, sample GLB, and named targets](packages/face-controls/README.md)
+- [Modular Hair setup and sample styles](packages/modular-hair/README.md)
+- [Animal Gait Check trace format and examples](packages/animal-gait-check/README.md)
+- [Contact Examples and solver limits](packages/contact-examples/README.md)
 
 ## Limitations
 
-Rig Check shows the skeleton, not how the mesh bends. It won't tell you whether a knee sits in the right spot under the skin. Shape Sliders doesn't create the morphs or fit the clothes; it drives targets you've already made. Body Response doesn't choose which things collide or bake the effect into your file. The game has to supply the contact, and you still have to test the results on the model you plan to ship.
+Rig Check shows the skeleton, not how the mesh bends. It won't tell you whether a knee sits in the right spot under the skin. Shape Sliders doesn't create the morphs or fit the clothes; it drives targets you've already made. Body Response doesn't choose which things collide or bake the effect into your file. The game has to supply the contact. Shared Motion doesn’t plant feet, align hands to a partner, or move a character around the world by itself. Face Controls doesn’t convert a painted eye into a working eye, and Modular Hair doesn’t pull fused hair off a model or solve hair collisions. Animal Gait Check needs stance labels; it doesn’t infer them from a mesh. The contact examples show hand placement, not a general-purpose relationship or collision system. Test those things on the character you are going to ship.
 
 ## Privacy
 
