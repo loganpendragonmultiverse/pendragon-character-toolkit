@@ -1,0 +1,1 @@
+The example mannequin definitions and authored walk, run, and wave clip data are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Module and demo code are MIT. These examples do not use private Studio motion clips or third-party motion capture.
