@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Animal Gait Check · Pendragon Character Toolkit</title>
+ <link rel="stylesheet" href="style.css">
+ <style>
+  #timeline {width:100%}
+  .gait-table-wrap{overflow:auto}
+  .gait-table{border-collapse:collapse;width:100%}
+  .gait-table th,.gait-table td{text-align:left;padding:.35rem .55rem;white-space:nowrap}
+  .gait-table tbody tr{border-top:1px solid #34506e}
+  #playhead{font-variant-numeric:tabular-nums}
+  .marker{color:#ffc991}
+ </style>
+</head>
+<body><main>
+ <nav><a href="../index.html">Toolkit</a><a href="../packages/animal-gait-check/README.md">Read the sample format</a></nav>
+ <h1>Animal Gait Check</h1>
+ <p>Check how far a foot moves while it is supposed to be planted. These original samples use a simple quadruped, not an imported animal.</p>
+ <section>
+  <label for="trace">Example trace <select id="trace"><option value="planted">Planted feet</option><option value="slipping">Slipping front-left foot</option></select></label>
+  <label for="file">Or open your own sample JSON <input type="file" id="file" accept=".json,application/json"></label>
+  <label for="threshold">Slide warning per stance <input type="number" id="threshold" min="0" step=".005" value=".045"></label>
+  <p id="gait-result" role="status"></p>
+  <p id="gait-error" role="alert"></p>
+ </section>
+ <div class="grid">
+  <section>
+   <canvas id="gait-view" width="650" height="410" role="img" aria-label="World-space foot trace with planted foot trails"></canvas>
+   <label for="timeline">Time <input id="timeline" type="range" min="0" max="0" step="1"></label>
+   <div class="buttons"><button id="play">Play</button><button id="pause">Pause</button><button id="reset">Reset</button></div>
+   <p id="playhead"></p>
+   <p class="marker">Solid dots show feet marked planted. The colored trails are measured only between adjacent planted samples.</p>
+  </section>
+  <section>
+   <h2>What moved?</h2>
+   <div class="gait-table-wrap"><table class="gait-table"><thead><tr><th scope="col">Foot</th><th scope="col">Slide</th><th scope="col">Stance</th><th scope="col">Duty</th><th scope="col">Flags</th></tr></thead><tbody id="feet-summary"></tbody></table></div>
+   <h3>Recent stance changes</h3>
+   <ul id="transitions"></ul>
+   <p>Transition estimates are between sampled labels. Gaps over 0.25 s are excluded.</p>
+  </section>
+ </div>
+ </main><script type="module" src="animal-gait-demo.mjs"></script></body></html>
