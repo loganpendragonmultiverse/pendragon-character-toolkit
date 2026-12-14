@@ -54,3 +54,7 @@ Files you open in Rig Check stay on your device. None of the demos uses telemetr
 ## Development
 
 Run `npm test` with Node 22. See [DEVELOPMENT](DEVELOPMENT.md), [TESTING](TESTING.md) and the [changelog](CHANGELOG.md). The code is MIT and the synthetic model fixtures are CC0.
+
+## Measure contact drift across five frame rates
+
+Run node --test tests/frame-drift.test.mjs to compare both rigs on all three stations at 24, 30, 60, 90 and 120 Hz. Each half second is checked against an absolute-time sample.
