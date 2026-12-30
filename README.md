@@ -1,5 +1,11 @@
 # Pendragon Character Toolkit
 
+## Inspect a bend and compare contact
+
+Open [Contact Examples](examples/contact-examples.html) and choose Rowing, Climbing or Sled. Enable the heat map and select a triangle to inspect the joint. Adjust seam weight to see compression and stretch. The demonstration uses synthetic ribbons. For your own mesh call `areaRatios(rest, posed, faces)` in `packages/contact-examples/strain.mjs` with paired XYZ arrays and triangle index triples. Area alone cannot detect winding reversal or shear.
+
+Compare a twelve-second take at 24, 30 or 60 fps. Select a peak to scrub to that frame. Error is distance from the specified moving target, in centimetres. Export the JSON suite for the rig summaries and a two-second reference target track (compact rig, metres, Y up, left then right). Reopening the suite re-samples the built-in station from its settings. No imported mesh, skin weights or character files are exported.
+
 ## New in 1.6: Equipment Contact and Pressure Pad
 
 I kept the neutral parts of my stress-test room. See a moving rower seat and handle, alternating climbing targets, and a short tethered sled push on two rigs. The separate pressure pad shows spring rebound and settling without changing the existing Body Response API. [Equipment contact examples](examples/contact-examples.html) · [Pressure pad](examples/pressure-pad.html).
