@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased · December 14, 2026
+## 1.7.0 — 2026-12-30
+
+### Joint diagnostics and repeatable contact review
+
+- Inspect triangle compression and stretch on a synthetic bend. Select an elbow or knee and change the seam weighting.
+- Compare peak hand and foot errors across two rigs, then jump to the worst frame.
+- Save a local contact report with a two-second reference target clip and replay its settings at 24, 30 or 60 fps.
+
+Open Contact Examples in the full toolkit or the separate contact archive. These geometric checks do not measure every surface defect.
+
 
 - Measure contact drift across five frame rates.
 
